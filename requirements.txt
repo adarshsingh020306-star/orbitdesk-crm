@@ -1,0 +1,28 @@
+# OrbitDesk CRM — E-Cell NIT Trichy, AI & Automation Task 3
+# Core web + persistence
+fastapi>=0.115
+uvicorn[standard]>=0.30
+sqlalchemy>=2.0
+pydantic>=2.7
+python-dotenv>=1.0
+httpx>=0.27
+
+# LLM orchestration (LangChain + LangGraph are required by the task spec)
+langchain>=0.3
+langchain-core>=0.3
+langgraph>=0.2
+
+# Analytics / ML
+numpy>=1.26
+scikit-learn>=1.5
+matplotlib>=3.9
+
+# Reporting + synthetic data
+reportlab>=4.2
+faker>=26
+
+# Optional LLM providers (installed by default; code degrades gracefully without them)
+# Option B (API LLM): Google Gemini free developer tier
+langchain-google-genai>=2.0
+# Option A (Local LLM): Ollama
+langchain-ollama>=0.2

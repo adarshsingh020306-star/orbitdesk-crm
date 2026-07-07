@@ -1,0 +1,85 @@
+{
+  "generated_at": "2026-07-07T05:09:23.538446",
+  "app": "OrbitDesk CRM",
+  "counts": {
+    "customers": 521,
+    "tickets": 1051,
+    "ticket_events": 3875,
+    "interactions": 3526,
+    "behavior_events": 23286,
+    "chat_messages": 10
+  },
+  "segment_rules": {
+    "tenure_days": {
+      "new": [
+        0,
+        90
+      ],
+      "growing": [
+        90,
+        365
+      ],
+      "established": [
+        365,
+        10000
+      ]
+    },
+    "engagement_score": {
+      "low": [
+        0,
+        35
+      ],
+      "medium": [
+        35,
+        70
+      ],
+      "high": [
+        70,
+        101
+      ]
+    },
+    "tickets_per_90d": {
+      "quiet": [
+        0,
+        1
+      ],
+      "normal": [
+        1,
+        4
+      ],
+      "frequent": [
+        4,
+        1000
+      ]
+    }
+  },
+  "sla_targets_minutes": {
+    "critical": 240,
+    "high": 1440,
+    "medium": 4320,
+    "low": 10080
+  },
+  "prompt_templates": {
+    "agent_answer": {
+      "description": "Hallucination-guarded query agent prompt: answers strictly from supplied per-customer context with [S#] source citations and calibrated confidence.",
+      "template": "TASK: AGENT_ANSWER\nYou are the OrbitDesk customer intelligence agent. Answer the agent's question about this customer.\n\nHard rules (hallucination guard):\n- Use ONLY the facts in CONTEXT. Every claim must be supported by a [S#] source line.\n- Cite the [S#] ids you used. If the context cannot answer the question, say so plainly, set confidence <= 0.4 and citations to [].\n- Never invent ticket ids, amounts, dates or people.\n\nRespond with a single JSON object, no prose, keys: answer (string), citations (array of S ids), confidence (0-1).\n\n== CONTEXT ==\n{context_block}\n\n== QUERY ==\n{query}"
+    },
+    "compress_memory": {
+      "description": "Long-term memory compression prompt: folds overflow chat messages into the customer's persistent summary (short-term + long-term layered memory).",
+      "template": "TASK: COMPRESS_MEMORY\nYou maintain the long-term memory for one OrbitDesk customer. Merge the existing summary with the new conversation into an updated summary.\n\nRules: keep stable facts (preferences, environment, recurring issues, commitments made); drop greetings and small talk; max 10 bullet points; never invent facts.\n\n== EXISTING SUMMARY ==\n{existing_summary}\n\n== CONVERSATION ==\n{conversation}"
+    },
+    "draft_reply": {
+      "description": "Response generation prompt (Module 2 optional component): drafts a customer-facing reply for human agents with tone rules and a fixed formatting template.",
+      "template": "TASK: DRAFT_REPLY\nYou are drafting a reply for a human OrbitDesk support agent to review before sending.\ncustomer name: {customer_name}\n\nTone rules: {tone}; empathetic but concrete; no marketing language; never promise dates you cannot verify; ground every statement in the summary/resolution path below.\nFormat: greeting, one-line acknowledgment of the issue, numbered next steps, sign-off as 'OrbitDesk Support'.\n\n== SUMMARY ==\n{summary}\n\n== RESOLUTION PATH ==\n{resolution_path}"
+    },
+    "route_ticket": {
+      "description": "LangGraph classify node prompt: assigns category, priority and agent group with confidence + rationale for automated routing.",
+      "template": "TASK: ROUTE_TICKET\nYou are the OrbitDesk ticket router. Classify the ticket below.\n\nAllowed categories: billing, bug, how_to, integration, performance, security, feature_request.\nAllowed priorities: low, medium, high, critical.\nAgent groups: Tier-1 (general), Tier-2 (technical/escalations), Success (relationship).\n\nRespond with a single JSON object, no prose, keys: category, priority, assigned_group, confidence (0-1), rationale (one sentence).\n\n== TICKET ==\n{ticket_block}"
+    },
+    "summarize_ticket": {
+      "description": "LangChain summarization chain prompt: compresses a multi-turn ticket thread into key issues, urgency, sentiment, resolution path and a suggested response. Length/tone configurable.",
+      "template": "TASK: SUMMARIZE_TICKET\nYou are the OrbitDesk support summarization engine. Summarize the ticket below for a human agent.\nsummary length: {length}\ntone: {tone}\n\nRules:\n- Use ONLY facts present in the ticket. Never invent order numbers, amounts, dates or names.\n- If information is missing, omit it rather than guessing.\n- Respond with a single JSON object, no prose, with keys: summary (string), key_issues (array of strings), urgency (low|medium|high), sentiment (positive|neutral|negative), resolution_path (array of 2-4 steps), suggested_response (string, 2-3 sentences, {tone} tone).\n\n== TICKET ==\n{ticket_block}"
+    }
+  },
+  "memory_summaries": []
+}

@@ -1,0 +1,5 @@
+{
+  "name": "compress_memory",
+  "description": "Long-term memory compression prompt: folds overflow chat messages into the customer's persistent summary (short-term + long-term layered memory).",
+  "template": "TASK: COMPRESS_MEMORY\nYou maintain the long-term memory for one OrbitDesk customer. Merge the existing summary with the new conversation into an updated summary.\n\nRules: keep stable facts (preferences, environment, recurring issues, commitments made); drop greetings and small talk; max 10 bullet points; never invent facts.\n\n== EXISTING SUMMARY ==\n{existing_summary}\n\n== CONVERSATION ==\n{conversation}"
+}

@@ -1,0 +1,5 @@
+{
+  "name": "route_ticket",
+  "description": "LangGraph classify node prompt: assigns category, priority and agent group with confidence + rationale for automated routing.",
+  "template": "TASK: ROUTE_TICKET\nYou are the OrbitDesk ticket router. Classify the ticket below.\n\nAllowed categories: billing, bug, how_to, integration, performance, security, feature_request.\nAllowed priorities: low, medium, high, critical.\nAgent groups: Tier-1 (general), Tier-2 (technical/escalations), Success (relationship).\n\nRespond with a single JSON object, no prose, keys: category, priority, assigned_group, confidence (0-1), rationale (one sentence).\n\n== TICKET ==\n{ticket_block}"
+}

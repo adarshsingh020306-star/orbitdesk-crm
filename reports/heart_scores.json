@@ -1,0 +1,290 @@
+{
+  "generated_at": "2026-07-07T05:05:53",
+  "data_window_end": "2026-06-30",
+  "overall_heart_score": 74.4,
+  "happiness": {
+    "score": 70.3,
+    "methodology": "0.7 \u00d7 CSAT% (avg CSAT/5) + 0.3 \u00d7 normalized NPS ((NPS+100)/2). Signals: per-ticket CSAT surveys (1-5) and NPS responses (0-10).",
+    "signals": {
+      "avg_csat": 3.87,
+      "csat_responses": 718,
+      "nps_overall": 7.4,
+      "nps_responses": 633
+    },
+    "csat_per_cohort": {
+      "2025-01": 3.7,
+      "2025-02": 3.81,
+      "2025-03": 3.94,
+      "2025-04": 3.84,
+      "2025-05": 3.98,
+      "2025-06": 3.77,
+      "2025-07": 3.89,
+      "2025-08": 4.04,
+      "2025-09": 4.06,
+      "2025-10": 3.93,
+      "2025-11": 3.5,
+      "2025-12": 3.92,
+      "2026-01": 3.94,
+      "2026-02": 4.11,
+      "2026-03": 3.92,
+      "2026-04": 3.64,
+      "2026-05": 3.79
+    },
+    "csat_per_channel": {
+      "chat": 3.95,
+      "email": 3.87,
+      "phone": 3.83,
+      "portal": 3.84
+    },
+    "nps_per_category": {
+      "billing": 10.5,
+      "bug": 2.4,
+      "feature_request": 12.7,
+      "how_to": 4.7,
+      "integration": 14.5,
+      "performance": 3.3,
+      "security": 14.6
+    },
+    "nps_per_agent": {
+      "Aditya Menon": 12.6,
+      "Arjun Pillai": 9.9,
+      "Divya Srinivasan": 6.4,
+      "Karthik Iyer": 8.4,
+      "Meera Nair": 0.0,
+      "Priya Raman": 15.5,
+      "Rahul Verma": 2.9,
+      "Sneha Kulkarni": 2.5
+    }
+  },
+  "engagement": {
+    "score": 63.3,
+    "methodology": "Mean of: avg WAU / 90d-active base, avg portal session minutes vs 10-min target, avg ticket thread depth vs 5-message target. Signals: behavioural events, session durations, ticket threads.",
+    "signals": {
+      "avg_weekly_active": 166.5,
+      "active_customers_90d": 403,
+      "tickets_per_active_customer_90d": 1.0,
+      "avg_thread_depth": 2.86,
+      "avg_session_minutes": 9.1
+    },
+    "wau_trend": {
+      "2026-W16": 175,
+      "2026-W17": 162,
+      "2026-W18": 171,
+      "2026-W19": 169,
+      "2026-W20": 174,
+      "2026-W21": 192,
+      "2026-W22": 178,
+      "2026-W23": 178,
+      "2026-W24": 185,
+      "2026-W25": 175,
+      "2026-W26": 166,
+      "2026-W27": 73
+    }
+  },
+  "adoption": {
+    "score": 65.7,
+    "methodology": "Mean of per-module feature adoption %, onboarding completion %, and % of customers touched by AI-assisted interactions (AI tickets or AI chat).",
+    "signals": {
+      "module_adoption_pct": {
+        "ai": 66.9,
+        "analytics": 66.7,
+        "crm_core": 73.8,
+        "integrations": 66.7,
+        "platform": 61.0,
+        "support": 49.0
+      },
+      "onboarding_completion_pct": 76.7,
+      "ai_assisted_customers_pct": 64.6
+    }
+  },
+  "retention": {
+    "score": 88.5,
+    "methodology": "0.6 \u00d7 month-1 + 0.4 \u00d7 month-3 average cohort retention. Signals: monthly activity per acquisition cohort; churn = 60d inactivity; flags from the logistic churn model (see /cohorts/analysis).",
+    "signals": {
+      "month1_retention_pct": 94.7,
+      "month3_retention_pct": 79.3,
+      "overall_churn_rate_pct": 27.3,
+      "avg_lifespan_days_by_tier": {
+        "enterprise": 218.0,
+        "free": 223.0,
+        "growth": 228.0,
+        "starter": 211.0
+      }
+    },
+    "average_retention_curve": [
+      83.3,
+      94.7,
+      86.2,
+      79.3,
+      74.1,
+      70.8,
+      65.5,
+      64.2,
+      58.8,
+      52.2,
+      53.5,
+      46.8,
+      47.9
+    ],
+    "cohort_survival": {
+      "2025-05": [
+        76.9,
+        94.9,
+        79.5,
+        87.2,
+        76.9,
+        69.2,
+        56.4,
+        66.7,
+        59.0,
+        56.4,
+        48.7,
+        48.7,
+        46.2
+      ],
+      "2025-10": [
+        81.6,
+        89.5,
+        81.6,
+        71.1,
+        71.1,
+        68.4,
+        52.6,
+        50.0,
+        52.6,
+        null,
+        null,
+        null,
+        null
+      ],
+      "2026-04": [
+        86.8,
+        100.0,
+        76.3,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "2025-02": [
+        88.6,
+        97.1,
+        82.9,
+        91.4,
+        80.0,
+        85.7,
+        74.3,
+        68.6,
+        68.6,
+        62.9,
+        57.1,
+        54.3,
+        48.6
+      ],
+      "2025-06": [
+        77.1,
+        91.4,
+        85.7,
+        62.9,
+        60.0,
+        51.4,
+        62.9,
+        60.0,
+        48.6,
+        45.7,
+        37.1,
+        31.4,
+        31.4
+      ],
+      "2025-12": [
+        88.6,
+        94.3,
+        77.1,
+        77.1,
+        65.7,
+        60.0,
+        62.9,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  },
+  "task_success": {
+    "score": 84.0,
+    "methodology": "Mean of resolution rate, first-contact-resolution rate, (100 \u2212 escalation rate) and mean SLA attainment. Signals: ticket lifecycle events and threads.",
+    "signals": {
+      "resolution_rate_pct": 86.0,
+      "first_contact_resolution_pct": 80.2,
+      "escalation_rate_pct": 17.0,
+      "sla_attainment_mean_pct": 86.9
+    },
+    "ai_vs_human": {
+      "ai_assisted_tickets": 585,
+      "human_only_tickets": 465,
+      "ai_resolution_rate_pct": 86.0,
+      "human_resolution_rate_pct": 86.0,
+      "ai_median_resolution_hours": 32.8,
+      "human_median_resolution_hours": 49.3
+    }
+  },
+  "ticket_trend": {
+    "2026-W16": {
+      "created": 31,
+      "resolved": 22
+    },
+    "2026-W17": {
+      "created": 24,
+      "resolved": 26
+    },
+    "2026-W18": {
+      "created": 31,
+      "resolved": 32
+    },
+    "2026-W19": {
+      "created": 36,
+      "resolved": 24
+    },
+    "2026-W20": {
+      "created": 36,
+      "resolved": 40
+    },
+    "2026-W21": {
+      "created": 36,
+      "resolved": 29
+    },
+    "2026-W22": {
+      "created": 27,
+      "resolved": 24
+    },
+    "2026-W23": {
+      "created": 35,
+      "resolved": 33
+    },
+    "2026-W24": {
+      "created": 29,
+      "resolved": 27
+    },
+    "2026-W25": {
+      "created": 41,
+      "resolved": 33
+    },
+    "2026-W26": {
+      "created": 31,
+      "resolved": 11
+    },
+    "2026-W27": {
+      "created": 4,
+      "resolved": 1
+    }
+  }
+}

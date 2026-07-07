@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OrbitDesk · HEART Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<style>
+  :root{
+    --bg:#0b0f14; --panel:#111823; --panel2:#0e141d; --line:#1d2836;
+    --text:#e8eef5; --muted:#8fa1b3; --accent:#ff5a3c; --accent2:#ffb03c;
+    --good:#3ddc97; --warn:#ffb03c; --bad:#ff5a5f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:"Segoe UI",Inter,system-ui,sans-serif;
+       -webkit-font-smoothing:antialiased;padding:28px 34px 60px}
+  header{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+  h1{font-size:26px;font-weight:650;letter-spacing:.3px}
+  h1 span{color:var(--accent)}
+  .sub{color:var(--muted);font-size:13px}
+  .pill{margin-left:auto;background:var(--panel);border:1px solid var(--line);border-radius:999px;
+        padding:6px 14px;font-size:12px;color:var(--muted)}
+  .pill b{color:var(--text)}
+  .overall{font-size:13px;color:var(--muted);margin-bottom:22px}
+  .overall b{color:var(--accent2);font-size:16px}
+  .grid{display:grid;gap:16px}
+  .heart{grid-template-columns:repeat(5,1fr);margin-bottom:16px}
+  @media(max-width:1100px){.heart{grid-template-columns:repeat(2,1fr)}}
+  .card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);
+        border-radius:14px;padding:18px 20px}
+  .card h3{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:var(--muted);
+           font-weight:600;margin-bottom:10px}
+  .score{font-size:34px;font-weight:700}
+  .score small{font-size:13px;color:var(--muted);font-weight:400}
+  .sig{margin-top:10px;font-size:12px;color:var(--muted);line-height:1.7}
+  .sig b{color:var(--text);font-weight:600}
+  .charts{grid-template-columns:1.4fr 1fr;margin-bottom:16px}
+  .charts2{grid-template-columns:1fr 1fr 1fr;margin-bottom:16px}
+  @media(max-width:1100px){.charts,.charts2{grid-template-columns:1fr}}
+  .card h2{font-size:14px;font-weight:600;margin-bottom:14px}
+  .card h2 small{color:var(--muted);font-weight:400;margin-left:8px}
+  canvas{max-height:260px}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th{color:var(--muted);text-align:left;font-weight:600;padding:7px 10px;border-bottom:1px solid var(--line);
+     text-transform:uppercase;font-size:10.5px;letter-spacing:1.2px}
+  td{padding:7px 10px;border-bottom:1px solid var(--line);color:var(--text)}
+  tr:last-child td{border-bottom:none}
+  .bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;min-width:90px}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--warn),var(--bad))}
+  .flag{color:var(--bad);font-weight:600}
+  #err{display:none;background:#2a1416;border:1px solid #5d1f1a;color:#ffb4ae;border-radius:10px;
+       padding:14px 18px;margin-bottom:18px;font-size:13px}
+  footer{color:var(--muted);font-size:11.5px;margin-top:26px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Orbit<span>Desk</span> · HEART Dashboard</h1>
+  <div class="sub">Ignitia Labs — fictional E-Cell venture · live CRM metrics</div>
+  <div class="pill" id="meta">connecting…</div>
+</header>
+<div class="overall" id="overall"></div>
+<div id="err"></div>
+
+<div class="grid heart" id="heartCards"></div>
+
+<div class="grid charts">
+  <div class="card"><h2>Cohort retention curves <small>% active by months since acquisition</small></h2>
+    <canvas id="retention"></canvas></div>
+  <div class="card"><h2>HEART balance <small>all five dimensions</small></h2>
+    <canvas id="radar"></canvas></div>
+</div>
+
+<div class="grid charts2">
+  <div class="card"><h2>Weekly active customers</h2><canvas id="wau"></canvas></div>
+  <div class="card"><h2>Tickets created vs resolved <small>weekly</small></h2><canvas id="tickets"></canvas></div>
+  <div class="card"><h2>AI-assisted vs human <small>median resolution hours</small></h2><canvas id="ai"></canvas></div>
+</div>
+
+<div class="grid charts">
+  <div class="card"><h2>Churn-risk flags <small>logistic model · threshold ≥ 0.6</small></h2>
+    <table id="flags"><thead><tr><th>Customer</th><th>Company</th><th>Cohort</th><th>Probability</th><th></th></tr></thead><tbody></tbody></table>
+  </div>
+  <div class="card"><h2>Cohorts <small>size · churn rate</small></h2>
+    <table id="cohorts"><thead><tr><th>Cohort</th><th>Size</th><th>Churn %</th></tr></thead><tbody></tbody></table>
+  </div>
+</div>
+
+<footer>OrbitDesk CRM · E-Cell NIT Trichy — AI &amp; Automation Task 3 · auto-refreshes every 90s ·
+data window ends <span id="dwe">—</span></footer>
+
+<script>
+const KEY = "ecell-analyst-key";            // read-only demo credential
+const H = {headers:{"X-API-Key":KEY}};
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+Chart.defaults.color = css("--muted");
+Chart.defaults.borderColor = css("--line");
+Chart.defaults.font.family = '"Segoe UI",Inter,system-ui,sans-serif';
+let charts = {};
+
+function chart(id, cfg){ if(charts[id]) charts[id].destroy(); charts[id] = new Chart(document.getElementById(id), cfg); }
+
+const DIMS = [["happiness","H — Happiness"],["engagement","E — Engagement"],["adoption","A — Adoption"],
+              ["retention","R — Retention"],["task_success","T — Task Success"]];
+
+function sigLine(dim, d){
+  const s = d.signals;
+  switch(dim){
+    case "happiness": return `CSAT <b>${s.avg_csat}</b>/5 · NPS <b>${s.nps_overall}</b> · ${s.csat_responses} surveys`;
+    case "engagement": return `WAU <b>${s.avg_weekly_active}</b> · session <b>${s.avg_session_minutes}m</b> · depth <b>${s.avg_thread_depth}</b>`;
+    case "adoption": return `onboarding <b>${s.onboarding_completion_pct}%</b> · AI usage <b>${s.ai_assisted_customers_pct}%</b>`;
+    case "retention": return `M1 <b>${s.month1_retention_pct}%</b> · M3 <b>${s.month3_retention_pct}%</b> · churn <b>${s.overall_churn_rate_pct}%</b>`;
+    case "task_success": return `resolved <b>${s.resolution_rate_pct}%</b> · FCR <b>${s.first_contact_resolution_pct}%</b> · esc <b>${s.escalation_rate_pct}%</b>`;
+  }
+}
+
+async function load(){
+  try{
+    const [hr, cr] = await Promise.all([
+      fetch("/api/v1/heart/scores", H).then(r=>{if(!r.ok)throw new Error("heart "+r.status);return r.json()}),
+      fetch("/api/v1/cohorts/analysis", H).then(r=>{if(!r.ok)throw new Error("cohorts "+r.status);return r.json()}),
+    ]);
+    const heart = hr.data, co = cr.data;
+    document.getElementById("err").style.display = "none";
+    document.getElementById("meta").innerHTML =
+      `LLM <b>${hr.audit.llm.provider}</b> · ${hr.audit.llm.model} · req ${hr.audit.request_id}`;
+    document.getElementById("overall").innerHTML =
+      `Overall HEART score <b>${heart.overall_heart_score}</b> / 100 · churn model ROC-AUC <b>${co.churn_model_metrics.roc_auc}</b> · generated ${heart.generated_at}`;
+    document.getElementById("dwe").textContent = heart.data_window_end;
+
+    // HEART cards
+    document.getElementById("heartCards").innerHTML = DIMS.map(([k,label])=>{
+      const d = heart[k];
+      return `<div class="card"><h3>${label}</h3><div class="score">${d.score}<small> /100</small></div>
+              <div class="sig">${sigLine(k,d)}</div></div>`;
+    }).join("");
+
+    // retention curves
+    const mat = co.retention_matrix_top;
+    const maxLen = Math.max(...Object.values(mat).map(m=>m.curve.length));
+    const labels = Array.from({length:maxLen},(_,i)=>"M"+i);
+    const palette = ["#ff5a3c","#ffb03c","#3ddc97","#4cc9f0","#b388ff","#f28ab2","#9ef01a","#e0e1dd"];
+    const sets = Object.entries(mat).map(([name,m],i)=>({
+      label:name, data:m.curve, borderColor:palette[i%palette.length],
+      backgroundColor:"transparent", tension:.3, pointRadius:2, borderWidth:1.6, spanGaps:false}));
+    sets.push({label:"average", data:co.retention_curve, borderColor:"#ffffff",
+      borderDash:[6,4], backgroundColor:"transparent", tension:.3, pointRadius:0, borderWidth:2.2});
+    chart("retention", {type:"line", data:{labels, datasets:sets},
+      options:{plugins:{legend:{labels:{boxWidth:10,font:{size:10}}}},
+               scales:{y:{min:0,max:100,ticks:{callback:v=>v+"%"}}}}});
+
+    // radar
+    chart("radar", {type:"radar",
+      data:{labels:DIMS.map(d=>d[1].split("— ")[1]),
+            datasets:[{label:"score", data:DIMS.map(([k])=>heart[k].score),
+              backgroundColor:"rgba(255,90,60,.18)", borderColor:css("--accent"),
+              pointBackgroundColor:css("--accent2"), borderWidth:2}]},
+      options:{plugins:{legend:{display:false}},
+               scales:{r:{min:0,max:100,grid:{color:css("--line")},angleLines:{color:css("--line")},
+                          pointLabels:{color:css("--text"),font:{size:11}},ticks:{display:false}}}}});
+
+    // WAU
+    const wau = heart.engagement.wau_trend;
+    chart("wau", {type:"bar", data:{labels:Object.keys(wau),
+      datasets:[{data:Object.values(wau), backgroundColor:"rgba(76,201,240,.55)", borderRadius:4}]},
+      options:{plugins:{legend:{display:false}}, scales:{x:{ticks:{font:{size:9}}}}}});
+
+    // ticket trend
+    const tt = heart.ticket_trend;
+    chart("tickets", {type:"line", data:{labels:Object.keys(tt), datasets:[
+        {label:"created", data:Object.values(tt).map(v=>v.created), borderColor:css("--accent2"),
+         backgroundColor:"transparent", tension:.3, borderWidth:2, pointRadius:2},
+        {label:"resolved", data:Object.values(tt).map(v=>v.resolved), borderColor:css("--good"),
+         backgroundColor:"transparent", tension:.3, borderWidth:2, pointRadius:2}]},
+      options:{plugins:{legend:{labels:{boxWidth:10,font:{size:10}}}}, scales:{x:{ticks:{font:{size:9}}}}}});
+
+    // AI vs human
+    const av = heart.task_success.ai_vs_human;
+    chart("ai", {type:"bar", data:{labels:["median resolution (h)","resolution rate (%)"], datasets:[
+        {label:"AI-assisted", data:[av.ai_median_resolution_hours, av.ai_resolution_rate_pct],
+         backgroundColor:"rgba(61,220,151,.6)", borderRadius:4},
+        {label:"human-only", data:[av.human_median_resolution_hours, av.human_resolution_rate_pct],
+         backgroundColor:"rgba(255,90,95,.55)", borderRadius:4}]},
+      options:{plugins:{legend:{labels:{boxWidth:10,font:{size:10}}}}}});
+
+    // churn flags
+    document.querySelector("#flags tbody").innerHTML = co.churn_flags_top.map(f=>`
+      <tr><td>${f.customer_id}</td><td>${f.name} · ${f.company}</td><td>${f.cohort}</td>
+      <td class="flag">${(f.churn_probability*100).toFixed(1)}%</td>
+      <td><div class="bar"><i style="width:${f.churn_probability*100}%"></i></div></td></tr>`).join("");
+
+    // cohorts table
+    const churn = co.churn_per_cohort;
+    document.querySelector("#cohorts tbody").innerHTML = Object.entries(churn).slice(-10).map(([k,v])=>`
+      <tr><td>${k}</td><td>${v.size}</td><td>${v.churn_rate}%</td></tr>`).join("");
+  }catch(e){
+    const el = document.getElementById("err");
+    el.style.display = "block";
+    el.textContent = "Could not reach the OrbitDesk API (" + e.message + "). Is the server running on this origin? Start it with: python -m api.app";
+  }
+}
+load();
+setInterval(load, 90000);
+</script>
+</body>
+</html>

@@ -1,0 +1,567 @@
+[
+ {
+  "ticket_id": "TKT-00542",
+  "category": "integration",
+  "priority": "medium",
+  "assigned_group": "Tier-2",
+  "route_confidence": 0.75,
+  "summary": {
+   "ticket_id": "TKT-00542",
+   "summary": "Members with the agent role can view live api_keys under settings. This looks like a permissions gap \u2014 expected admin-only.",
+   "key_issues": [
+    "general product question"
+   ],
+   "urgency": "low",
+   "sentiment": "neutral",
+   "resolution_path": [
+    "Check connector logs and OAuth scopes",
+    "Replay failed deliveries from retry queue",
+    "Validate field mapping with a dry run"
+   ],
+   "suggested_response": "Thanks for the detailed report \u2014 we've reproduced the issue and routed it to the right team. You'll get an update on this thread shortly.",
+   "faithfulness": 1.0,
+   "grounded": true,
+   "llm": {
+    "provider": "mock",
+    "model": "mock-deterministic-v1"
+   },
+   "latency_ms": 4.8,
+   "_length": "standard",
+   "cached": false
+  },
+  "draft": "Hi Sudiksha,\n\nThanks for reaching out \u2014 I've reviewed your report (Members with the agent role can view live api_keys under settings.) and here's how we're handling it:\n  1. Check connector logs and OAuth scopes\n  2. Replay failed deliveries from retry queue\n  3. Validate field mapping with a dry run\n\nI'll keep this thread updated at every step. If anything changes on your side, just reply here.\n\nBest,\nOrbitDesk Support",
+  "grounding": 0.583,
+  "guard_passed": true,
+  "outcome": "draft_ready_for_human_review",
+  "log": [
+   {
+    "node": "classify",
+    "msg": "category=integration priority=medium -> Tier-2/Sneha Kulkarni (confidence 0.75)",
+    "at": "2026-07-07T05:00:55"
+   },
+   {
+    "node": "summarize",
+    "msg": "urgency=low faithfulness=1.0",
+    "at": "2026-07-07T05:00:55"
+   },
+   {
+    "node": "retrieve_context",
+    "msg": "6 sources (2 precedents)",
+    "at": "2026-07-07T05:00:55"
+   },
+   {
+    "node": "draft",
+    "msg": "drafted 423 chars",
+    "at": "2026-07-07T05:00:55"
+   },
+   {
+    "node": "guard",
+    "msg": "grounding=0.583 route_confidence=0.75 passed=True",
+    "at": "2026-07-07T05:00:55"
+   },
+   {
+    "node": "finalize",
+    "msg": "draft attached, ticket in_progress",
+    "at": "2026-07-07T05:00:55"
+   }
+  ],
+  "pipeline_latency_ms": 114.0
+ },
+ {
+  "ticket_id": "TKT-00988",
+  "category": "billing",
+  "priority": "low",
+  "assigned_group": "Tier-1",
+  "route_confidence": 0.95,
+  "summary": {
+   "ticket_id": "TKT-00988",
+   "summary": "The latest invoice shows $129 but our agreed contract pricing is lower. We were promised a campus-partner discount.",
+   "key_issues": [
+    "amount involved: $129",
+    "invoice issue"
+   ],
+   "urgency": "low",
+   "sentiment": "neutral",
+   "resolution_path": [
+    "Verify charge history in billing console",
+    "Issue credit note / corrected invoice",
+    "Confirm resolution with customer"
+   ],
+   "suggested_response": "Thanks for the detailed report \u2014 we've reproduced the issue and routed it to the right team. You'll get an update on this thread shortly.",
+   "faithfulness": 1.0,
+   "grounded": true,
+   "llm": {
+    "provider": "mock",
+    "model": "mock-deterministic-v1"
+   },
+   "latency_ms": 2.9,
+   "_length": "standard",
+   "cached": false
+  },
+  "draft": "Hi Yasti,\n\nThanks for reaching out \u2014 I've reviewed your report (The latest invoice shows $129 but our agreed contract pricing is lower.) and here's how we're handling it:\n  1. Verify charge history in billing console\n  2. Issue credit note / corrected invoice\n  3. Confirm resolution with customer\n\nI'll keep this thread updated at every step. If anything changes on your side, just reply here.\n\nBest,\nOrbitDesk Support",
+  "grounding": 0.578,
+  "guard_passed": true,
+  "outcome": "draft_ready_for_human_review",
+  "log": [
+   {
+    "node": "classify",
+    "msg": "category=billing priority=low -> Tier-1/Meera Nair (confidence 0.95)",
+    "at": "2026-07-07T05:00:55"
+   },
+   {
+    "node": "summarize",
+    "msg": "urgency=low faithfulness=1.0",
+    "at": "2026-07-07T05:00:55"
+   },
+   {
+    "node": "retrieve_context",
+    "msg": "4 sources (2 precedents)",
+    "at": "2026-07-07T05:00:55"
+   },
+   {
+    "node": "draft",
+    "msg": "drafted 419 chars",
+    "at": "2026-07-07T05:00:55"
+   },
+   {
+    "node": "guard",
+    "msg": "grounding=0.578 route_confidence=0.95 passed=True",
+    "at": "2026-07-07T05:00:55"
+   },
+   {
+    "node": "finalize",
+    "msg": "draft attached, ticket in_progress",
+    "at": "2026-07-07T05:00:55"
+   }
+  ],
+  "pipeline_latency_ms": 47.9
+ },
+ {
+  "ticket_id": "TKT-00081",
+  "category": "bug",
+  "priority": "critical",
+  "assigned_group": "Tier-2",
+  "route_confidence": 0.95,
+  "escalated": true,
+  "handoffs": [
+   {
+    "to": "Tier-2",
+    "reason": "critical priority"
+   }
+  ],
+  "outcome": "escalated_to_human",
+  "log": [
+   {
+    "node": "classify",
+    "msg": "category=bug priority=critical -> Tier-2/Rahul Verma (confidence 0.95)",
+    "at": "2026-07-07T05:00:55"
+   },
+   {
+    "node": "escalate",
+    "msg": "critical priority",
+    "at": "2026-07-07T05:00:55"
+   }
+  ],
+  "pipeline_latency_ms": 18.3
+ },
+ {
+  "ticket_id": "TKT-00868",
+  "category": "integration",
+  "priority": "medium",
+  "assigned_group": "Tier-2",
+  "route_confidence": 0.77,
+  "summary": {
+   "ticket_id": "TKT-00868",
+   "summary": "Connecting HubSpot import fails at the OAuth step with NULLREF-77. Token screen loops back to login.",
+   "key_issues": [
+    "error code NULLREF-77",
+    "onboarding / data import"
+   ],
+   "urgency": "medium",
+   "sentiment": "negative",
+   "resolution_path": [
+    "Reproduce with customer's browser/version",
+    "File engineering defect with console trace",
+    "Ship fix and confirm on customer workspace"
+   ],
+   "suggested_response": "Thanks for the detailed report \u2014 we've reproduced the issue and routed it to the right team. You'll get an update on this thread shortly.",
+   "faithfulness": 1.0,
+   "grounded": true,
+   "llm": {
+    "provider": "mock",
+    "model": "mock-deterministic-v1"
+   },
+   "latency_ms": 8.1,
+   "_length": "standard",
+   "cached": false
+  },
+  "draft": "Hi Raksha,\n\nThanks for reaching out \u2014 I've reviewed your report (Connecting HubSpot import fails at the OAuth step with NULLREF-77.) and here's how we're handling it:\n  1. Reproduce with customer's browser/version\n  2. File engineering defect with console trace\n  3. Ship fix and confirm on customer workspace\n\nI'll keep this thread updated at every step. If anything changes on your side, just reply here.\n\nBest,\nOrbitDesk Support",
+  "grounding": 0.6,
+  "guard_passed": true,
+  "outcome": "draft_ready_for_human_review",
+  "log": [
+   {
+    "node": "classify",
+    "msg": "category=integration priority=medium -> Tier-2/Aditya Menon (confidence 0.77)",
+    "at": "2026-07-07T05:01:50"
+   },
+   {
+    "node": "summarize",
+    "msg": "urgency=medium faithfulness=1.0",
+    "at": "2026-07-07T05:01:51"
+   },
+   {
+    "node": "retrieve_context",
+    "msg": "6 sources (2 precedents)",
+    "at": "2026-07-07T05:01:51"
+   },
+   {
+    "node": "draft",
+    "msg": "drafted 431 chars",
+    "at": "2026-07-07T05:01:51"
+   },
+   {
+    "node": "guard",
+    "msg": "grounding=0.6 route_confidence=0.77 passed=True",
+    "at": "2026-07-07T05:01:51"
+   },
+   {
+    "node": "finalize",
+    "msg": "draft attached, ticket in_progress",
+    "at": "2026-07-07T05:01:51"
+   }
+  ],
+  "pipeline_latency_ms": 159.9
+ },
+ {
+  "ticket_id": "TKT-00939",
+  "category": "bug",
+  "priority": "low",
+  "assigned_group": "Tier-1",
+  "route_confidence": 0.82,
+  "summary": {
+   "ticket_id": "TKT-00939",
+   "summary": "After enabling email_sync, roughly 40 contacts were duplicated with slightly different names. Merge tool crashes with AUTH-401 when we select more than 150 records.",
+   "key_issues": [
+    "error code AUTH-401",
+    "duplicated records"
+   ],
+   "urgency": "low",
+   "sentiment": "negative",
+   "resolution_path": [
+    "Reproduce with customer's browser/version",
+    "File engineering defect with console trace",
+    "Ship fix and confirm on customer workspace"
+   ],
+   "suggested_response": "Thanks for the detailed report \u2014 we've reproduced the issue and routed it to the right team. You'll get an update on this thread shortly.",
+   "faithfulness": 1.0,
+   "grounded": true,
+   "llm": {
+    "provider": "mock",
+    "model": "mock-deterministic-v1"
+   },
+   "latency_ms": 2.7,
+   "_length": "standard",
+   "cached": false
+  },
+  "draft": "Hi Zaitra,\n\nThanks for reaching out \u2014 I've reviewed your report (After enabling email_sync, roughly 40 contacts were duplicated with slightly different names.) and here's how we're handling it:\n  1. Reproduce with customer's browser/version\n  2. File engineering defect with console trace\n  3. Ship fix and confirm on customer workspace\n\nI'll keep this thread updated at every step. If anything changes on your side, just reply here.\n\nBest,\nOrbitDesk Support",
+  "grounding": 0.571,
+  "guard_passed": true,
+  "outcome": "draft_ready_for_human_review",
+  "log": [
+   {
+    "node": "classify",
+    "msg": "category=bug priority=low -> Tier-1/Meera Nair (confidence 0.82)",
+    "at": "2026-07-07T05:01:51"
+   },
+   {
+    "node": "summarize",
+    "msg": "urgency=low faithfulness=1.0",
+    "at": "2026-07-07T05:01:51"
+   },
+   {
+    "node": "retrieve_context",
+    "msg": "6 sources (2 precedents)",
+    "at": "2026-07-07T05:01:51"
+   },
+   {
+    "node": "draft",
+    "msg": "drafted 458 chars",
+    "at": "2026-07-07T05:01:51"
+   },
+   {
+    "node": "guard",
+    "msg": "grounding=0.571 route_confidence=0.82 passed=True",
+    "at": "2026-07-07T05:01:51"
+   },
+   {
+    "node": "finalize",
+    "msg": "draft attached, ticket in_progress",
+    "at": "2026-07-07T05:01:51"
+   }
+  ],
+  "pipeline_latency_ms": 55.2
+ },
+ {
+  "ticket_id": "TKT-00435",
+  "category": "feature_request",
+  "priority": "critical",
+  "assigned_group": "Tier-2",
+  "route_confidence": 0.95,
+  "escalated": true,
+  "handoffs": [
+   {
+    "to": "Tier-2",
+    "reason": "critical priority"
+   }
+  ],
+  "outcome": "escalated_to_human",
+  "log": [
+   {
+    "node": "classify",
+    "msg": "category=feature_request priority=critical -> Tier-2/Aditya Menon (confidence 0.95)",
+    "at": "2026-07-07T05:01:51"
+   },
+   {
+    "node": "escalate",
+    "msg": "critical priority",
+    "at": "2026-07-07T05:01:51"
+   }
+  ],
+  "pipeline_latency_ms": 25.2
+ },
+ {
+  "ticket_id": "TKT-00542",
+  "category": "integration",
+  "priority": "medium",
+  "assigned_group": "Tier-2",
+  "route_confidence": 0.75,
+  "summary": {
+   "ticket_id": "TKT-00542",
+   "summary": "Members with the agent role can view live api_keys under settings. This looks like a permissions gap \u2014 expected admin-only.",
+   "key_issues": [
+    "general product question"
+   ],
+   "urgency": "low",
+   "sentiment": "neutral",
+   "resolution_path": [
+    "Check connector logs and OAuth scopes",
+    "Replay failed deliveries from retry queue",
+    "Validate field mapping with a dry run"
+   ],
+   "suggested_response": "Thanks for the detailed report \u2014 we've reproduced the issue and routed it to the right team. You'll get an update on this thread shortly.",
+   "faithfulness": 1.0,
+   "grounded": true,
+   "llm": {
+    "provider": "mock",
+    "model": "mock-deterministic-v1"
+   },
+   "latency_ms": 2.5,
+   "_length": "standard",
+   "cached": false
+  },
+  "draft": "Hi Sudiksha,\n\nThanks for reaching out \u2014 I've reviewed your report (Members with the agent role can view live api_keys under settings.) and here's how we're handling it:\n  1. Check connector logs and OAuth scopes\n  2. Replay failed deliveries from retry queue\n  3. Validate field mapping with a dry run\n\nI'll keep this thread updated at every step. If anything changes on your side, just reply here.\n\nBest,\nOrbitDesk Support",
+  "grounding": 0.583,
+  "guard_passed": true,
+  "outcome": "draft_ready_for_human_review",
+  "log": [
+   {
+    "node": "classify",
+    "msg": "category=integration priority=medium -> Tier-2/Aditya Menon (confidence 0.75)",
+    "at": "2026-07-07T05:03:19"
+   },
+   {
+    "node": "summarize",
+    "msg": "urgency=low faithfulness=1.0",
+    "at": "2026-07-07T05:03:19"
+   },
+   {
+    "node": "retrieve_context",
+    "msg": "6 sources (2 precedents)",
+    "at": "2026-07-07T05:03:19"
+   },
+   {
+    "node": "draft",
+    "msg": "drafted 423 chars",
+    "at": "2026-07-07T05:03:19"
+   },
+   {
+    "node": "guard",
+    "msg": "grounding=0.583 route_confidence=0.75 passed=True",
+    "at": "2026-07-07T05:03:19"
+   },
+   {
+    "node": "finalize",
+    "msg": "draft attached, ticket in_progress",
+    "at": "2026-07-07T05:03:19"
+   }
+  ],
+  "pipeline_latency_ms": 69.2
+ },
+ {
+  "ticket_id": "TKT-00988",
+  "category": "billing",
+  "priority": "low",
+  "assigned_group": "Tier-1",
+  "route_confidence": 0.95,
+  "summary": {
+   "ticket_id": "TKT-00988",
+   "summary": "The latest invoice shows $129 but our agreed contract pricing is lower. We were promised a campus-partner discount.",
+   "key_issues": [
+    "amount involved: $129",
+    "invoice issue"
+   ],
+   "urgency": "low",
+   "sentiment": "neutral",
+   "resolution_path": [
+    "Verify charge history in billing console",
+    "Issue credit note / corrected invoice",
+    "Confirm resolution with customer"
+   ],
+   "suggested_response": "Thanks for the detailed report \u2014 we've reproduced the issue and routed it to the right team. You'll get an update on this thread shortly.",
+   "faithfulness": 1.0,
+   "grounded": true,
+   "llm": {
+    "provider": "mock",
+    "model": "mock-deterministic-v1"
+   },
+   "latency_ms": 3.3,
+   "_length": "standard",
+   "cached": false
+  },
+  "draft": "Hi Yasti,\n\nThanks for reaching out \u2014 I've reviewed your report (The latest invoice shows $129 but our agreed contract pricing is lower.) and here's how we're handling it:\n  1. Verify charge history in billing console\n  2. Issue credit note / corrected invoice\n  3. Confirm resolution with customer\n\nI'll keep this thread updated at every step. If anything changes on your side, just reply here.\n\nBest,\nOrbitDesk Support",
+  "grounding": 0.578,
+  "guard_passed": true,
+  "outcome": "draft_ready_for_human_review",
+  "log": [
+   {
+    "node": "classify",
+    "msg": "category=billing priority=low -> Tier-1/Meera Nair (confidence 0.95)",
+    "at": "2026-07-07T05:03:19"
+   },
+   {
+    "node": "summarize",
+    "msg": "urgency=low faithfulness=1.0",
+    "at": "2026-07-07T05:03:19"
+   },
+   {
+    "node": "retrieve_context",
+    "msg": "4 sources (2 precedents)",
+    "at": "2026-07-07T05:03:19"
+   },
+   {
+    "node": "draft",
+    "msg": "drafted 419 chars",
+    "at": "2026-07-07T05:03:19"
+   },
+   {
+    "node": "guard",
+    "msg": "grounding=0.578 route_confidence=0.95 passed=True",
+    "at": "2026-07-07T05:03:19"
+   },
+   {
+    "node": "finalize",
+    "msg": "draft attached, ticket in_progress",
+    "at": "2026-07-07T05:03:19"
+   }
+  ],
+  "pipeline_latency_ms": 56.7
+ },
+ {
+  "ticket_id": "TKT-00081",
+  "category": "bug",
+  "priority": "critical",
+  "assigned_group": "Tier-2",
+  "route_confidence": 0.95,
+  "escalated": true,
+  "handoffs": [
+   {
+    "to": "Tier-2",
+    "reason": "critical priority"
+   }
+  ],
+  "outcome": "escalated_to_human",
+  "log": [
+   {
+    "node": "classify",
+    "msg": "category=bug priority=critical -> Tier-2/Sneha Kulkarni (confidence 0.95)",
+    "at": "2026-07-07T05:03:19"
+   },
+   {
+    "node": "escalate",
+    "msg": "critical priority",
+    "at": "2026-07-07T05:03:19"
+   }
+  ],
+  "pipeline_latency_ms": 22.2
+ },
+ {
+  "ticket_id": "TKT-01051",
+  "category": "integration",
+  "priority": "medium",
+  "assigned_group": "Tier-2",
+  "route_confidence": 0.84,
+  "summary": {
+   "ticket_id": "TKT-01051",
+   "summary": "Webhooks stopped delivering ticket.created payloads, retry queue shows 40 stuck with SYNC-1187.",
+   "key_issues": [
+    "error code SYNC-1187",
+    "webhook delivery"
+   ],
+   "urgency": "low",
+   "sentiment": "neutral",
+   "resolution_path": [
+    "Check connector logs and OAuth scopes",
+    "Replay failed deliveries from retry queue",
+    "Validate field mapping with a dry run"
+   ],
+   "suggested_response": "Thanks for the detailed report \u2014 we've reproduced the issue and routed it to the right team. You'll get an update on this thread shortly.",
+   "faithfulness": 1.0,
+   "grounded": true,
+   "llm": {
+    "provider": "mock",
+    "model": "mock-deterministic-v1"
+   },
+   "latency_ms": 5.7,
+   "_length": "standard",
+   "cached": false
+  },
+  "draft": "Hi Smoke,\n\nThanks for reaching out \u2014 I've reviewed your report (Webhooks stopped delivering ticket.created payloads, retry queue shows 40 stuck with SYNC-1187.) and here's how we're handling it:\n  1. Check connector logs and OAuth scopes\n  2. Replay failed deliveries from retry queue\n  3. Validate field mapping with a dry run\n\nI'll keep this thread updated at every step. If anything changes on your side, just reply here.\n\nBest,\nOrbitDesk Support",
+  "grounding": 0.592,
+  "guard_passed": true,
+  "outcome": "draft_ready_for_human_review",
+  "log": [
+   {
+    "node": "classify",
+    "msg": "category=integration priority=medium -> Tier-2/Rahul Verma (confidence 0.84)",
+    "at": "2026-07-07T05:09:21"
+   },
+   {
+    "node": "summarize",
+    "msg": "urgency=low faithfulness=1.0",
+    "at": "2026-07-07T05:09:21"
+   },
+   {
+    "node": "retrieve_context",
+    "msg": "4 sources (2 precedents)",
+    "at": "2026-07-07T05:09:21"
+   },
+   {
+    "node": "draft",
+    "msg": "drafted 449 chars",
+    "at": "2026-07-07T05:09:21"
+   },
+   {
+    "node": "guard",
+    "msg": "grounding=0.592 route_confidence=0.84 passed=True",
+    "at": "2026-07-07T05:09:21"
+   },
+   {
+    "node": "finalize",
+    "msg": "draft attached, ticket in_progress",
+    "at": "2026-07-07T05:09:21"
+   }
+  ],
+  "pipeline_latency_ms": 89.7
+ }
+]

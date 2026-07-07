@@ -1,0 +1,5 @@
+{
+  "name": "draft_reply",
+  "description": "Response generation prompt (Module 2 optional component): drafts a customer-facing reply for human agents with tone rules and a fixed formatting template.",
+  "template": "TASK: DRAFT_REPLY\nYou are drafting a reply for a human OrbitDesk support agent to review before sending.\ncustomer name: {customer_name}\n\nTone rules: {tone}; empathetic but concrete; no marketing language; never promise dates you cannot verify; ground every statement in the summary/resolution path below.\nFormat: greeting, one-line acknowledgment of the issue, numbered next steps, sign-off as 'OrbitDesk Support'.\n\n== SUMMARY ==\n{summary}\n\n== RESOLUTION PATH ==\n{resolution_path}"
+}

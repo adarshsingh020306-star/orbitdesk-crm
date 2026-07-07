@@ -1,0 +1,194 @@
+{
+  "generated_at": "2026-07-07T05:21:18",
+  "llm": {
+    "provider": "mock",
+    "model": "mock-deterministic-v1"
+  },
+  "heart_scores": {
+    "overall": 74.4,
+    "happiness": 70.3,
+    "engagement": 63.3,
+    "adoption": 65.7,
+    "retention": 88.5,
+    "task_success": 84.0,
+    "per_cohort_csat": {
+      "2025-01": 3.7,
+      "2025-02": 3.81,
+      "2025-03": 3.94,
+      "2025-04": 3.84,
+      "2025-05": 3.98,
+      "2025-06": 3.77,
+      "2025-07": 3.89,
+      "2025-08": 4.04,
+      "2025-09": 4.06,
+      "2025-10": 3.93,
+      "2025-11": 3.5,
+      "2025-12": 3.92,
+      "2026-01": 3.94,
+      "2026-02": 4.11,
+      "2026-03": 3.92,
+      "2026-04": 3.64,
+      "2026-05": 3.79
+    }
+  },
+  "agent_quality": {
+    "sample_tickets": 40,
+    "summary_faithfulness_mean": 1.0,
+    "faithfulness_per_category": {
+      "billing": 1.0,
+      "bug": 1.0,
+      "feature_request": 1.0,
+      "how_to": 1.0,
+      "integration": 1.0,
+      "performance": 1.0,
+      "security": 1.0
+    },
+    "hallucination_rate_pct": 0.0,
+    "unanswerable_probes_blocked_pct": 100.0,
+    "answer_relevance_mean": 0.933,
+    "summarize_latency_ms_mean": 3.3
+  },
+  "system_latency": {
+    "GET /api/v1/health": {
+      "c50": {
+        "p50_ms": 443.0,
+        "p95_ms": 461.7,
+        "p99_ms": 463.0,
+        "throughput_rps": 127.2
+      },
+      "c200": {
+        "p50_ms": 1004.1,
+        "p95_ms": 1321.7,
+        "p99_ms": 1331.0,
+        "throughput_rps": 204.9
+      },
+      "c500": {
+        "p50_ms": 2396.3,
+        "p95_ms": 3540.9,
+        "p99_ms": 3558.6,
+        "throughput_rps": 218.6
+      }
+    },
+    "GET /api/v1/customers": {
+      "c50": {
+        "p50_ms": 264.5,
+        "p95_ms": 325.9,
+        "p99_ms": 328.3,
+        "throughput_rps": 197.8
+      },
+      "c200": {
+        "p50_ms": 948.3,
+        "p95_ms": 1413.4,
+        "p99_ms": 1458.1,
+        "throughput_rps": 203.3
+      },
+      "c500": {
+        "p50_ms": 2180.2,
+        "p95_ms": 3000.2,
+        "p99_ms": 3033.3,
+        "throughput_rps": 247.2
+      }
+    },
+    "GET /api/v1/tickets": {
+      "c50": {
+        "p50_ms": 321.2,
+        "p95_ms": 449.7,
+        "p99_ms": 457.6,
+        "throughput_rps": 157.8
+      },
+      "c200": {
+        "p50_ms": 909.4,
+        "p95_ms": 1340.8,
+        "p99_ms": 1374.6,
+        "throughput_rps": 215.3
+      },
+      "c500": {
+        "p50_ms": 3027.6,
+        "p95_ms": 4679.1,
+        "p99_ms": 4776.8,
+        "throughput_rps": 169.7
+      }
+    },
+    "GET /api/v1/heart/scores": {
+      "c50": {
+        "p50_ms": 105.3,
+        "p95_ms": 112.6,
+        "p99_ms": 113.4,
+        "throughput_rps": 474.1
+      },
+      "c200": {
+        "p50_ms": 517.1,
+        "p95_ms": 594.7,
+        "p99_ms": 615.7,
+        "throughput_rps": 380.8
+      },
+      "c500": {
+        "p50_ms": 1276.4,
+        "p95_ms": 1446.7,
+        "p99_ms": 1457.6,
+        "throughput_rps": 399.9
+      }
+    },
+    "POST /api/v1/tickets/TKT-00005/summarize": {
+      "c50": {
+        "p50_ms": 179.3,
+        "p95_ms": 204.8,
+        "p99_ms": 206.0,
+        "throughput_rps": 282.6
+      },
+      "c200": {
+        "p50_ms": 805.0,
+        "p95_ms": 1040.8,
+        "p99_ms": 1055.5,
+        "throughput_rps": 245.9
+      },
+      "c500": {
+        "p50_ms": 2270.1,
+        "p95_ms": 2967.7,
+        "p99_ms": 2980.9,
+        "throughput_rps": 219.9
+      }
+    }
+  },
+  "cohort_accuracy": {
+    "churn_model": {
+      "precision": 0.63,
+      "recall": 0.806,
+      "f1": 0.707,
+      "roc_auc": 0.895,
+      "confusion_matrix": {
+        "tn": 66,
+        "fp": 17,
+        "fn": 7,
+        "tp": 29
+      }
+    },
+    "retention_curve_smoothness": 5.46,
+    "cohort_coverage_pct": 100.0
+  },
+  "resolution": {
+    "tickets_total": 1050,
+    "closure_rate_pct": 56.6,
+    "resolution_rate_pct": 86.0,
+    "ai_assisted_share_pct": 55.7,
+    "ai_vs_human_resolution_ratio": 1.0,
+    "escalation_rate_pct": 17.0,
+    "escalation_trend_monthly_pct": {
+      "2025-11": 20.0,
+      "2025-12": 11.1,
+      "2026-01": 27.8,
+      "2026-02": 12.8,
+      "2026-03": 15.1,
+      "2026-04": 11.3,
+      "2026-05": 16.3,
+      "2026-06": 19.3
+    }
+  },
+  "charts": [
+    "C:\\Users\\adarsh laptop\\OneDrive\\Attachments\\ECELL-CRM\\docs\\assets\\heart_scores.png",
+    "C:\\Users\\adarsh laptop\\OneDrive\\Attachments\\ECELL-CRM\\docs\\assets\\retention_curves.png",
+    "C:\\Users\\adarsh laptop\\OneDrive\\Attachments\\ECELL-CRM\\docs\\assets\\model_quality.png",
+    "C:\\Users\\adarsh laptop\\OneDrive\\Attachments\\ECELL-CRM\\docs\\assets\\latency.png",
+    "C:\\Users\\adarsh laptop\\OneDrive\\Attachments\\ECELL-CRM\\docs\\assets\\escalation_trend.png"
+  ]
+}
